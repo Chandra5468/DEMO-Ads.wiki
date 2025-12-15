@@ -127,10 +127,24 @@ NOTE : In either modes (Manual or AI) we need to specify assets dimensions, limi
 
               3. Provide a menu in our application where customers will login/connect to google -> Where they will authorize our application to get access of access and refresh token.
 
-      SOME STEPS TO LAUNCH CAMPAIGNS IN GOOGLE ADS (BRIEF and Assuming Performance MAX) : 
-       Needed things are Create Asset Groups (Containing raw creative assets headlines, images etc...) , Google's AI assembles the final ads in real-time to optimize them across different channels.
+              Note : Our steps Developer key, OAuth application registration and get client id and secret. Customer steps they need to connect using their google credentials we will get Authorization code. Using this code we will generate access token and refresh token. (Mostly refresh token never expires).
 
-            1. 
+      SOME STEPS TO LAUNCH CAMPAIGNS IN GOOGLE ADS (BRIEF) : 
+            1. Performance MAX (If user wants to launch a single advertisement campaign among all channels) : 
+                  - You throw all assets (Images, Videos, Headlines, Logos) into one bucket (Asset Group). Google's AI automatically shuffles them and serves them on Search, Display, YouTube, Gmail, and Maps.
+                  - Pros: Easiest for your users. Setup takes 5 minutes.
+                  - Cons: Zero control by customer/application as google decided where the campaign budget goes.
+                  - API Field: advertising_channel_type: 'PERFORMANCE_MAX'
+                  - Needed things are Create Asset Groups (Containing raw creative assets headlines, images etc...) , Google's AI assembles the final ads in real-time to optimize them across different channels.
+
+            2. (Search + Display + Demand Gen) All separate Google Ads Channels : These needs to be launched individually/separately
+                - Search Campaign: Targets specific keywords (Text ads only).
+                - Display Campaign: Targets specific websites/audiences (Image ads).
+                - Demand Gen Campaign: Targets YouTube Shorts/Feeds (Video/Image ads).
+
+                - Pros: Full control. You can set distinct budgets for each.
+                - Cons: Complex UI. Your user has to set up 3 different things.
+                - API Field: advertising_channel_type: 'SEARCH', 'DISPLAY', or 'DEMAND_GEN'
 
 
     **META Ads**
