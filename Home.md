@@ -108,8 +108,6 @@ NOTE : In either modes (Manual or AI) we need to specify assets dimensions, limi
        NOTE : It is best recommended to read documentation and ask customer. Suppose if they choose google search -> Then we need to inform them weather they want to include google search partners (Need to dig a bit deeper into it). I mean based on channel selection we have to give them opt-in and opt-out options for each channel except Performance Max.
          
 
-         IMAGE FROM VIDEO
-<img width="666" height="434" alt="image" src="https://github.com/user-attachments/assets/327782d1-b718-4d3d-9938-45937d85386c" />
 
           FEW TERMS : 
             1. How much to spend (**CAMPAIGN Budget**)
