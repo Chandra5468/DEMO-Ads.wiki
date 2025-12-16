@@ -146,8 +146,27 @@ NOTE : In either modes (Manual or AI) we need to specify assets dimensions, limi
                 - Cons: Complex UI. Your user has to set up 3 different things.
                 - API Field: advertising_channel_type: 'SEARCH', 'DISPLAY', or 'DEMAND_GEN'
 
+           API's execution order for Google Ads Channels (Keeping in mind of performance max so steps relfect the same) :
+            1. Upload assets : Upload asset and get resource name back. : AssetID
+            2. Create a budget : set a Daily Spending Limit. : Get Budget ID
+                 - You also need to configure daily limit, delivery method : standard, explicitly_shared : true/false to share budget other campaigns.
+            3. Now actual launching steps
+                 Structure: Campaign -> Asset Group (No Ad Groups!)
+                   3.1 Create Campaign : 
+                         Service : CampaignService
+                         Fields:
+                           - advertising_channel_type: PERFORMANCE_MAX
+                           - campaign_budget: budegetID
+                           - status: PAUSED
+                   3.2 Create Asset Group
+
+                   3.3 Link Assets
+            
+
 
     **META Ads**
+              
+             
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
