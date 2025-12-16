@@ -165,7 +165,8 @@ NOTE : In either modes (Manual or AI) we need to specify assets dimensions, limi
 
 
     **META Ads**
-              
+        DOCUMENTATION : 
+[https://developers.facebook.com/docs/marketing-api](https://developers.facebook.com/docs/marketing-api) 
              
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
