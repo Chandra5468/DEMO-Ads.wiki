@@ -1,5 +1,7 @@
 Welcome to the DEMO-Ads wiki!
 
+ESTIMATED TIME : 4 to 6 month to build a proper tested and functional application.
+
 **Launching Advertisements** from a single platform. For now considering Google Ads (Google search, display, PMAX), Meta Ads (Carousel, Reels).
 
 TWO Portals to be created : 
