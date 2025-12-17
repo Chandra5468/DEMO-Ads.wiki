@@ -21,7 +21,7 @@ TWO Portals to be created :
    In this approach of Admin onboarding a customer/tenant. Choosing **CNAME** in DNS(network solutions or others) of approach
     
 ***
- Tenant1.companywebsite.com
+    -> Tenant1.companywebsite.com
     -> Tenant2.companywebsite.com
 
    When user/customer loads their website we can give their specific template of webpage.
@@ -54,6 +54,7 @@ TWO Portals to be created :
                   -> API : /api/v1/forgetpassword POST
                             And clear user cookies
 
+**Database should be designed to handle multi-tenant system...**
  
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -65,13 +66,14 @@ TWO Portals to be created :
 
    2.3 Analytics (Need to try for Near Real time a delay by a day)
 
-   2.4 Configurations (Configuring Credentials of Google and Meta and storing in db with encryptions)
+   2.4 Configurations (Configuring Credentials of Google, Meta, Linked in and X and storing in db with encryptions)
 
 
    APIS : 
 
     a) api/v1/menu This api will show menus based on user role, role configured in DB and coming from JWT. OR Simply put instead of configuring menus based on user role. In a tenant we can give all menus but only user with permissions can click be doing actions on that menu.
 
+**Menus needs to be designed as per requirement**
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -81,6 +83,8 @@ TWO Portals to be created :
       While onboarding new customers we can give admin role to the required person who will be able to launch advertisement campaigns (which are billed by google, meta)
 
       Rest role users like viewer or member can view which campaigns are launched. Can customize their website etc... opeartions.
+
+     
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 4. Campaign Launching : 
@@ -99,11 +103,12 @@ NOTE : In either modes (Manual or AI) we need to specify assets dimensions, limi
     **Google Ads** 
         **DOCUMENTATION** : [Documentation] : https://developers.google.com/google-ads/api
          Channels In Google Ads : https://developers.google.com/google-ads/api/docs/campaigns
-
+           Channels are types of ads we can launch in google 
          1. Google Display : 
          2. Google Search : SEARCH
          3. Google PMAX: Performance Max (Search + Youtube + Display + ....) : Google itself allocates/distributes budget among all available google channels. Allowing advertisers all google ads inventory from a single campaign.
          4. Demand Gen : 
+         5. Shopping
 
        NOTE : It is best recommended to read documentation and ask customer. Suppose if they choose google search -> Then we need to inform them weather they want to include google search partners (Need to dig a bit deeper into it). I mean based on channel selection we have to give them opt-in and opt-out options for each channel except Performance Max.
          
@@ -164,6 +169,15 @@ NOTE : In either modes (Manual or AI) we need to specify assets dimensions, limi
 
     **META Ads**
         DOCUMENTATION : [https://developers.facebook.com/docs/marketing-api](https://developers.facebook.com/docs/marketing-api) 
+
+    **LinkedIn Ads**
+
+    **X Ads**
+
+
+    A brief summary is : We need to do these configurations one time, i.e registering our app with google, meta and others so when customers do OAuth or other kind of signup on behalf them we can launch advertisements. Billing will be done on them.
+
+    And we need to simplify the advertisement launching at our application for customers. It should be simple clicks, assets upload, launching advertisements and more.
              
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -172,13 +186,14 @@ NOTE : In either modes (Manual or AI) we need to specify assets dimensions, limi
 5. Analytics : Need to a do bit research on how to get analytical data for near real time analytics without latency. Need to store them in s3 or clickhouse or directly get results from Google or meta.
 
 
-
+   Reason : Direct information can come google and meta, but we need to do a bit cleaning to refine and take required fields from google, meta analytics.
 -------------------------------------------------------------------------------------------------------------------------------------------------------
-5. Tech stack :
-    4.1 Backend : Nodejs, jest (for unit tests) and express.
-    4.2 Webserver : Nginx
-    4.3 DB : mongo for client(tenant) configuration, users of a tenant, rbac, and more .... (keeping it simple for now)
-    4.4 For analytics : 
+6. Tech stack :
+    6.1 Backend : Nodejs, jest (for unit tests) and express.
+    6.2 Webserver : Nginx
+    6.3 DB : mongo for client(tenant) configuration, users of a tenant, rbac, and more .... (keeping it simple for now)
+    6.4 If needed use temporal for long running process like campaigns and other stuff (Optional).
+    6.5 For analytics : 
          After launching an advertisement analytics like 
                                     - Number of views of ad
                                     - No of clicks of ad
